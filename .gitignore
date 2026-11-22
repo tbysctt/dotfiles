@@ -4,3 +4,6 @@
 zsh/.zsh/zsh-autosuggestions/
 zsh/.zsh/zsh-history-sub/
 zsh/.zsh/zsh-autosuggestions/
+
+# Qt generates a .qmlls.ini file in every source subdirectory that defines a QML module
+.qmlls.ini
