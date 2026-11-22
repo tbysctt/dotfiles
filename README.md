@@ -176,6 +176,19 @@ Requires `GITHUB_PERSONAL_ACCESS_TOKEN` for the GitHub MCP server
 
 Final config can be verified with `opencode --standalone debug config`.
 
+### Hyprland
+
+My Hyprland config depends on my Quickshell config for a bar, launcher and notifications.
+
+I have Hyprland installed alongside KDE Plasma on my Arch machine. I want the Hyprland session to use the same wallet, so I have it configured to start `/usr/lib/pam_kwallet_init` on start. See: https://wiki.archlinux.org/title/KDE_Wallet?utm_source=chatgpt.com#Unlocking_KWallet_automatically_in_a_window_manager
+
+The flow goes:
+
+1. Plasma Login Manager: Password authentication through PAM
+2. pam_kwallet5.so: Passes wallet-unlock credentials to KWallet
+3. Hyprland starts: Runs pam_kwallet_init to complete integration
+4. Applications open with KWallet 6: Existing sessions and info in wallet remain accessible
+
 ## Notes for new machines
 
 ### Mac OS
