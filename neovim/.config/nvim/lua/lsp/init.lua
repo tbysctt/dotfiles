@@ -32,6 +32,7 @@ local enabled_servers = {
 	"basedpyright",
 	"bashls",
 	"docker_language_server",
+	"qmlls",
 }
 
 -- Programmatic override: nvim-lspconfig's later rtp file would replace
@@ -41,6 +42,12 @@ vim.lsp.config("gh_actions_ls", {
 	init_options = {
 		sessionToken = require("config.env").github_token(),
 	},
+})
+
+-- QMLLS for Quickshell: Check for the correct command, and add shell.qml as a root marker
+vim.lsp.config("qmlls", {
+	cmd = { vim.fn.executable("qmlls6") == 1 and "qmlls6" or "qmlls", "-E" },
+	root_markers = { ".qmlls.ini", "shell.qml", ".git", "CMakeLists.txt" },
 })
 
 vim.lsp.enable(enabled_servers)
