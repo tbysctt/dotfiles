@@ -15,9 +15,6 @@
     { "action": "shell", "resource": "git rebase *", "effect": "deny" },
     { "action": "shell", "resource": "git filter-branch *", "effect": "deny" },
     { "action": "shell", "resource": "git filter-repo *", "effect": "deny" },
-    { "action": "shell", "resource": "rm -r *", "effect": "deny" },
-    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
-    { "action": "shell", "resource": "rm -fr *", "effect": "deny" },
     { "action": "shell", "resource": "sudo rm *", "effect": "deny" },
     { "action": "shell", "resource": "dd *", "effect": "deny" },
     { "action": "shell", "resource": "mkfs *", "effect": "deny" },
@@ -47,15 +44,6 @@
         "timeout": {
           "catalog": 60000,
           "execution": 60000,
-        },
-      },
-      "atlassian": {
-        "type": "remote",
-        "url": "https://mcp.atlassian.com/v1/mcp/authv2",
-        "disabled": true,
-        "timeout": {
-          "catalog": 600000,
-          "execution": 600000,
         },
       },
       "github": {
