@@ -39,3 +39,39 @@ end)
 
 vim.keymap.set("v", ">", ">gv", { desc = "Indent right and keep selection" })
 vim.keymap.set("v", "<", "<gv", { desc = "Indent left and keep selection" })
+
+vim.keymap.set("n", "<leader>bl", function()
+	local bufnr = vim.api.nvim_get_current_buf()
+	local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
+	local content = table.concat(lines, "\n")
+	local items = vim.tbl_map(function(filetype)
+		return {
+			text = filetype,
+			ft = filetype,
+			preview = {
+				text = content,
+				ft = filetype,
+			},
+		}
+	end, vim.fn.getcompletion("", "filetype"))
+
+	Snacks.picker.pick({
+		title = "Set Buffer Filetype (Language)",
+		items = items,
+		format = function(item)
+			local icon, hl = Snacks.util.icon(item.ft, "filetype")
+			return {
+				{ icon, hl, virtual = true },
+				{ " ", virtual = true },
+				{ item.text },
+			}
+		end,
+		preview = "preview",
+		confirm = function(picker, item)
+			picker:close()
+			if item and vim.api.nvim_buf_is_valid(bufnr) then
+				vim.bo[bufnr].filetype = item.ft
+			end
+		end,
+	})
+end, { desc = "Set buffer filetype (langauge)" })
