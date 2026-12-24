@@ -55,3 +55,18 @@ Reason: project-wide diagnostics use [`workspace-diagnostics.nvim`](https://gith
 The native TypeScript LSP is **pull-diagnostics only** and does not yet expose usable `workspace/diagnostic` pull for the whole project. With it, errors in files you have not opened never show up in `<leader>sd` / workspace diagnostic lists.
 
 Keep [`lsp/tsc.lua`](lsp/tsc.lua) around and switch `enabled_servers` back to the native LSP once upstream workspace pull diagnostics work with Neovim.
+
+## Grafana Alloy
+
+Grafana Alloy has no official Language Server. `.alloy` files use filetype `alloy` ([`lua/plugins/alloy.lua`](lua/plugins/alloy.lua)) and syntax highlighting from [`grafana/vim-alloy`](https://github.com/grafana/vim-alloy).
+
+Formatting and validation use the `alloy` CLI, which must be on `$PATH` (for example `brew install grafana/grafana/alloy`). Mason does not ship this binary.
+
+| Task        | Tool                                      |
+| ----------- | ----------------------------------------- |
+| Format      | Conform `alloy_fmt` (`alloy fmt -`)       |
+| Diagnostics | nvim-lint `alloy_validate` (`alloy validate`) |
+
+`vim-alloy` format-on-save is disabled (`g:alloy_fmt_on_save = 0`) so Conform is the only format path.
+
+Do not enable nvim-lspconfig’s `alloy_ls`. That server is for AlloyTools (`*.als`), not Grafana Alloy, and its command is `{ "alloy", "lsp" }`.

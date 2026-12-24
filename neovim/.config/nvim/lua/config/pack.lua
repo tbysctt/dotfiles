@@ -26,6 +26,7 @@ local plugins = {
 
 	github("stevearc/conform.nvim"),
 	github("mfussenegger/nvim-lint"),
+	github("grafana/vim-alloy"), -- Grafana Alloy syntax; formatting/lint use the alloy CLI
 	github("artemave/workspace-diagnostics.nvim"),
 
 	github("nvim-lua/plenary.nvim"),

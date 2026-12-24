@@ -87,6 +87,14 @@ require("conform").setup({
 		css = biome_or({ "prettier" }),
 		terraform = { "terraform_fmt" },
 		["terraform-vars"] = { "terraform_fmt" },
+		alloy = { "alloy_fmt", lsp_format = "never" },
+	},
+	formatters = {
+		alloy_fmt = {
+			command = "alloy",
+			args = { "fmt", "-" },
+			stdin = true,
+		},
 	},
 })
 
